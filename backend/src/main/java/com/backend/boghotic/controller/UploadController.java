@@ -16,9 +16,17 @@ public class UploadController {
     private final CloudinaryService cloudinaryService;
 
     @PostMapping
-    public ResponseEntity<?> uploadImage(
-            @RequestParam("file") MultipartFile file) {
+    public ResponseEntity<?> uploadImage(@RequestParam("file") MultipartFile file) {
         try {
+            if (file == null || file.isEmpty()) {
+                return ResponseEntity.badRequest().body("Debes seleccionar una imagen");
+            }
+
+            String contentType = file.getContentType();
+
+            if (contentType == null || !contentType.startsWith("image/")) {
+                return ResponseEntity.badRequest().body("Solo se permiten archivos de imagen");
+            }
 
             Map data = cloudinaryService.uploadFile(file);
 
@@ -27,7 +35,7 @@ public class UploadController {
                     "publicId", data.get("public_id")));
 
         } catch (Exception e) {
-            return ResponseEntity.badRequest().body("Error uploading image");
+            return ResponseEntity.badRequest().body("No se pudo subir la imagen");
         }
     }
 }
