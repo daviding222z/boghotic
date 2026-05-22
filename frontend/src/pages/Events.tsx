@@ -84,6 +84,18 @@ export default function Events() {
           ))}
         </div>
 
+{loading && (
+  <div className="border border-white/10 bg-black/60 p-8 text-zinc-400">
+    Cargando eventos...
+  </div>
+)}
+
+{error && (
+  <div className="border border-[#ff00aa]/30 bg-[#ff00aa]/10 p-8 text-[#ff00aa]">
+    {error}
+  </div>
+)}
+{!loading && !error &&(
         <div className="grid gap-7 lg:grid-cols-2">
           {filteredEvents.map((event) => (
             <article
@@ -136,6 +148,7 @@ export default function Events() {
             </article>
           ))}
         </div>
+)}
       </section>
 
       {selectedEvent && (
